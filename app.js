@@ -189,10 +189,21 @@ document.getElementById('foot').innerHTML =
 
 window.addEventListener('hashchange', render);
 
-fetch('./data.json', {cache: 'no-store'})
-  .then(r => r.json())
+/* The CDN serves this file with max-age=600, so a plain request can hand back a
+   copy ten minutes old while every file on disk is right - the one way this page
+   can be wrong without anyone making a mistake. The stamp makes every load a new
+   object at the edge, so what is on screen is what was pushed. A stamped request
+   that fails falls back to the plain one rather than to an empty page: readable
+   beats fresh-but-broken, and a card with yesterday's number still explains
+   itself. */
+const STAMP = String(Date.now());
+fetch('./data.json?b=' + STAMP, {cache: 'no-store'})
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .catch(() => fetch('./data.json', {cache: 'no-store'}).then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+  }))
   .then(d => { DATA = d; render(); })
   .catch(() => {
     document.getElementById('view').innerHTML =
-      '<div class="note"><b>Could not load data.json</b><p>Open this page over http (GitHub Pages serves it that way). Opening the file directly blocks the data fetch.</p></div>';
+      '<div class="note"><b>Could not load data.json</b><p>The numbers could not be fetched. Open the page again over http (GitHub Pages serves it that way); opening the file directly blocks the data fetch.</p></div>';
   });
