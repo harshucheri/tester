@@ -125,7 +125,7 @@ function detailView(s) {
       '<tr><th>Average win / loss</th><td>' + rUnit(s.avgWinR) + ' / ' + rUnit(s.avgLossR) + ' <small>(' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + ')</small></td></tr>' +
       (s.openNetExpR == null ? '' : '<tr><th>Realistic fill (next open)</th><td>' + rFine(s.openNetExpR) + ' per trade <small>(' + rUnit(s.openNetNetR) + ' over ' + s.openN + ' trades)</small></td></tr>') +
       (s.openNetExpR == null ? '' : '<tr><th>Theoretical fill (signal close)</th><td>' + rFine(s.expR) + ' per trade <small>(' + rUnit(s.netR) + ' over ' + s.trades + ' trades)</small></td></tr>') +
-      (s.exitSplit ? '<tr><th>Exits</th><td>' + s.exitSplit.signal + ' signal, ' + s.exitSplit.stop + ' stop, ' + s.exitSplit.target + ' target</td></tr>' : '') +
+      (s.exitSplit ? '<tr><th>Exits</th><td>' + [['signal', s.exitSplit.signal], ['stop', s.exitSplit.stop], ['target', s.exitSplit.target]].filter(x => x[1] > 0).map(x => x[1] + ' ' + x[0]).join(', ') + '</td></tr>' : '') +
       (s.legacyNetR == null ? '' : '<tr><th>Previously</th><td>' + rFine(s.legacyNetR) + ' <small>(' + esc(s.legacyNote || 'the stop was a constant fraction rather than a per-trade ATR stop') + ')</small></td></tr>') +
       '<tr><th>Gross result</th><td>' + (s.grossNetR == null ? '\u2014' : rUnit(s.grossNetR)) + ' <small>(' + (s.grossExpR == null ? '\u2014' : rFine(s.grossExpR) + ' per trade') + ')</small></td></tr>' +
       '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ', ' + rFine(s.expR) + ' per trade)</small></td></tr>' +
@@ -133,6 +133,9 @@ function detailView(s) {
       '<tr><th>Expectancy per trade</th><td>gross ' + (s.grossExpR == null ? '\u2014' : rFine(s.grossExpR)) + ' \u00b7 net ' + rFine(s.expR) + ' <small>(' + pctFine(s.exp) + ')</small></td></tr>' +
       '<tr><th>Cost per side</th><td>' + esc(s.costNote) + '</td></tr>' +
       (s.exitNote ? '<tr><th>Exit resolution</th><td>' + esc(s.exitNote) + '</td></tr>' : '') +
+      (s.barNote ? '<tr><th>Daily bar</th><td>' + esc(s.barNote) + '</td></tr>' : '') +
+      (s.rangeNote ? '<tr><th>Across bar constructions</th><td>' + esc(s.rangeNote.text) + '</td></tr>' : '') +
+      (s.feelNote ? '<tr><th>Holding it</th><td>average hold ' + s.feelNote.hold + ' bars against ' + s.feelNote.holdWas + ' before; average win ' + rFine(s.feelNote.avgWin) + ' against ' + rFine(s.feelNote.avgWinWas) + ', biggest ' + rFine(s.feelNote.maxWin) + ' against ' + rFine(s.feelNote.maxWinWas) + '; ' + s.feelNote.gaveBack + ' of ' + s.trades + ' trades reach +1.5R and finish below it (against ' + s.feelNote.gaveBackWas + ' of 258 before), and those still average ' + rFine(s.feelNote.gaveBackAvgR) + '.</td></tr>' : '') +
       '<tr><th>Risk per trade</th><td>1% of starting capital, fixed</td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' ' + esc(s.holdUnit) + '</td></tr>' +
       (s.uwDays ? '<tr><th>Longest time under water</th><td>' + s.uw + ' months <small>(' + s.uwDays + ' days below a previous peak)</small></td></tr>' : '') +
