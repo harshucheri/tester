@@ -74,3 +74,10 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
 .quiet{display:flex;flex-direction:column;gap:3px}
 .quiet span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(min-width:520px){.quiet span{white-space:normal}}
+.notes{margin-top:34px}
+.notes-head{font-family:var(--serif);font-weight:400;font-size:20px;margin:0 0 12px}
+.notes .note{margin:0 0 12px}
+.chart{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:2px 8px;margin:8px 0 0}
+.chart .plot{grid-column:2;grid-row:1;height:170px}
+.chart .yaxis{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right;padding:2px 0}
+.chart .xaxis{grid-column:2;grid-row:2;display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums;padding-top:4px}

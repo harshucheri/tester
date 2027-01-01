@@ -19,6 +19,17 @@ function sparkline(values, big) {
     '<polyline points="' + pts + '" fill="none" stroke="currentColor" stroke-width="' + (big ? 2 : 2.5) + '" vector-effect="non-scaling-stroke" style="color:var(--teal)"/></svg>';
 }
 
+function axisChart(values, firstYear, lastYear) {
+  if (!values || values.length < 2) return '';
+  const max = Math.max(...values), min = Math.min(...values), mid = (max + min) / 2;
+  const f = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(0) + 'R';
+  return '<div class="chart">' +
+    '<div class="yaxis"><span>' + f(max) + '</span><span>' + f(mid) + '</span><span>' + f(min) + '</span></div>' +
+    '<div class="plot">' + sparkline(values, true) + '</div>' +
+    '<div class="xaxis"><span>' + firstYear + '</span><span>' + lastYear + '</span></div>' +
+    '</div>';
+}
+
 function card(s) {
   return '<a class="card" href="#/' + s.id + '">' +
     '<div class="chead"><h3 class="cname">' + esc(s.name) + '</h3><span class="chip2">' + esc(s.inst) + ' \u00b7 Daily</span></div>' +
@@ -30,12 +41,13 @@ function card(s) {
 }
 
 function listView() {
+  const sizing = '<div class="note"><b>How every position is sized</b><p>0.5 per cent of starting capital risked per trade, held constant for the whole test. Position size is worked back from the stop distance, so a volatile setup takes less notional and a quiet one more. 1R is that 0.5 per cent, so total per cent is total R times 0.5.</p></div>';
+  const failed = '<div class="note"><b>What did not make it, and why</b><p>Most of what was tested failed, and it stays in the ledger rather than on this page. RSI(2) made the largest total of anything tested, 103R, and still lost its place: it earns 0.135R a trade and gets there on 764 trades. Below 0.2R a trade, volume is not edge. The FX majors produced nothing that cleared the bar at all - long-only trend and mean reversion have no drift to harvest in a two-sided market, and the spread takes the rest.</p></div>';
+  const intraday = '<div class="note"><b>Nothing intraday has a card</b><p>That is a limit of the data, not a verdict on intraday trading. Free feeds give about one week of 1-minute bars and about two months of 5 to 45-minute bars, far too little to judge a strategy. It does not mean intraday trading has no edge.</p></div>';
   return '<h1>Tester</h1>' +
-    '<p class="lede">Six systems that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Every one earns at least 0.2R per trade. The numbers are ours, from raw bars, with no claimed result from anyone else.</p>' +
-    '<div class="note"><b>How every position is sized</b><p>0.5 per cent of starting capital risked per trade, held constant for the whole test. Position size is worked back from the stop distance, so a volatile setup takes less notional and a quiet one more. 1R is that 0.5 per cent, so total per cent is total R times 0.5.</p></div>' +
-    '<div class="grid">' + DATA.map(card).join('') + '</div>' +
-    '<div class="note"><b>What did not make it, and why</b><p>Most of what was tested failed, and it stays in the ledger rather than on this page. RSI(2) made the largest total of anything tested, 103R, and still lost its place: it earns 0.135R a trade and gets there on 764 trades. Below 0.2R a trade, volume is not edge. The FX majors produced nothing that cleared the bar at all - long-only trend and mean reversion have no drift to harvest in a two-sided market, and the spread takes the rest.</p></div>' +
-    '<div class="note"><b>Nothing intraday has a card</b><p>That is a limit of the data, not a verdict on intraday trading. Free feeds give about one week of 1-minute bars and about two months of 5 to 45-minute bars, far too little to judge a strategy. It does not mean intraday trading has no edge.</p></div>';
+    '<p class="lede">' + DATA.length + ' systems that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Every one earns at least 0.2R per trade. The numbers are ours, from raw bars, with no claimed result from anyone else.</p>' +
+    '<p class="count">Ranked by absolute net R. Every window here runs 24 to 25 years, so ranking by R a year gives the same order.</p>' + '<div class="grid">' + DATA.map(card).join('') + '</div>' +
+    '<section class="notes"><h2 class="notes-head">Notes</h2>' + sizing + failed + intraday + '</section>';
 }
 
 function detailView(s) {
@@ -44,7 +56,7 @@ function detailView(s) {
     '<h1>' + esc(s.name) + '</h1>' +
     '<p class="fact">' + s.inst + ' \u00b7 Daily \u00b7 ' + esc(s.familyLabel) + '</p>' +
     '<h2>The rules</h2><ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
-    '<h2>Equity curve</h2><div class="big">' + sparkline(s.curveR, true) + '</div>' +
+    '<h2>Equity curve</h2>' + axisChart(s.curveR, s.window.slice(0, 4), s.window.slice(-4)) +
     '<p class="cap">Running sum of trade results in R, from ' + esc(s.window) + '. 1R is 0.5 per cent of starting capital, so total per cent is total R times 0.5.</p>' +
     '<h2>Results on the test window</h2><table class="kv">' +
       '<tr><th>Trades</th><td>' + s.trades + ' (' + s.wins + ' won, ' + s.losses + ' lost)</td></tr>' +
@@ -79,13 +91,17 @@ function detailView(s) {
     '</table><p class="cap">Every strategy here only buys. Part of each result is the instrument\u2019s own rise over the window, so read the drawdown and the unseen column next to the total.</p>' +
     '<h2>Code</h2><pre class="code">' + esc(s.code) + '</pre>' +
     '<p class="cap">Entry and exit signals as tested. The stop is 1.5 \u00d7 ATR(14), the target 1.5\u00d7 that risk, and a position closes at the signal bar\u2019s close.</p>' +
+    '<h2>Pine Script</h2>' +
+    '<p class="cap">A translation of the rules tested in Python, so it can be pasted into TradingView. It has not been independently tested there: if the Pine and the Python disagree, the Python is what produced the numbers above.</p>' +
+    '<pre class="code">' + esc(s.pine) + '</pre>' +
     '<a class="back" href="#/">\u2190 Back to the library</a></article>';
 }
 
 function render() {
   const id = location.hash.replace(/^#\/?/, '');
   const s = DATA.find(x => x.id === id);
-  document.getElementById('view').innerHTML = s ? detailView(s) : listView();
+  const stale = id && !s;
+  document.getElementById('view').innerHTML = s ? detailView(s) : (stale ? '<div class="note"><b>That strategy is no longer in the library</b><p>It did not clear the 0.2R per trade bar, so it was cut. The reasons are recorded in the ledger.</p></div>' + listView() : listView());
   if (!s) {
     document.querySelectorAll('button.chip').forEach(b => b.addEventListener('click', () => {
       state[b.dataset.k] = b.dataset.v; render();
