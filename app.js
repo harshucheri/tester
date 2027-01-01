@@ -6,6 +6,7 @@ const rUnit = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1
 const rNeg = n => '\u2212' + Math.abs(n).toFixed(1) + 'R';
 const rFine = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + 'R';
 const pctFine = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + '%';
+const rThree = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(3) + 'R';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let state = { inst: 'all', fam: 'all' };
 
@@ -125,7 +126,7 @@ function detailView(s) {
       (s.openNetExpR == null ? '' : '<tr><th>Realistic fill (next open)</th><td>' + rFine(s.openNetExpR) + ' per trade <small>(' + rUnit(s.openNetNetR) + ' over ' + s.openN + ' trades)</small></td></tr>') +
       (s.openNetExpR == null ? '' : '<tr><th>Theoretical fill (signal close)</th><td>' + rFine(s.expR) + ' per trade <small>(' + rUnit(s.netR) + ' over ' + s.trades + ' trades)</small></td></tr>') +
       (s.exitSplit ? '<tr><th>Exits</th><td>' + s.exitSplit.signal + ' signal, ' + s.exitSplit.stop + ' stop, ' + s.exitSplit.target + ' target</td></tr>' : '') +
-      (s.legacyNetR == null ? '' : '<tr><th>Previously</th><td>' + rFine(s.legacyNetR) + ' <small>(the stop was a constant fraction rather than a per-trade ATR stop)</small></td></tr>') +
+      (s.legacyNetR == null ? '' : '<tr><th>Previously</th><td>' + rFine(s.legacyNetR) + ' <small>(' + esc(s.legacyNote || 'the stop was a constant fraction rather than a per-trade ATR stop') + ')</small></td></tr>') +
       '<tr><th>Gross result</th><td>' + (s.grossNetR == null ? '\u2014' : rUnit(s.grossNetR)) + ' <small>(' + (s.grossExpR == null ? '\u2014' : rFine(s.grossExpR) + ' per trade') + ')</small></td></tr>' +
       '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ', ' + rFine(s.expR) + ' per trade)</small></td></tr>' +
       '<tr><th>Worst drawdown</th><td>' + rNeg(s.ddR) + ' <small>(' + pctNeg(s.dd) + ')</small></td></tr>' +
@@ -147,6 +148,7 @@ function detailView(s) {
       '<tr><th>Out-of-sample drawdown</th><td>' + rNeg(s.oosDdR) + ' <small>(' + pctNeg(s.oosDd) + ')</small></td></tr>' +
     '</table>' +
     '<h2>Costs and neighbouring settings</h2><table class="kv">' +
+      (s.gridRange ? '<tr><th>Clock grid</th><td>' + rThree(s.gridRange.low) + ' to ' + rThree(s.gridRange.high) + ' a trade across the ' + s.gridRange.n + ' possible 240-minute grids, average ' + rThree(s.gridRange.avg) + ' <small>(the figures on this page are the ' + rThree(s.gridRange.point) + ' grid)</small></td></tr>' : '') +
       '<tr><th>At the stated cost</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
       '<tr><th>At double the cost</th><td>' + rUnit(s.twoBpR) + ' <small>(' + pct(s.twoBp) + ')</small></td></tr>' +
       '<tr><th>Neighbouring settings</th><td>' + Math.round(s.neigh * 100) + '% of ' + s.neighN + ' stop and target variants also profitable</td></tr>' +
@@ -157,7 +159,7 @@ function detailView(s) {
       '<tr><th>This system</th><td>' + rUnit(s.netR) + ' (' + pct(s.net) + ') with a ' + rNeg(s.ddR) + ' drawdown</td></tr>' +
     '</table>' +
     '<h2>Code</h2><pre class="code">' + esc(s.code) + '</pre>' +
-    '<p class="cap">Entry and exit signals as tested. The stop is 1.5 \u00d7 ATR(14), the target 1.5\u00d7 that risk, and a position closes at the signal bar\u2019s close.</p>' +
+    '<p class="cap">' + esc(s.codeNote || 'Entry and exit signals as tested. The stop is 1.5 \u00d7 ATR(14), the target 1.5\u00d7 that risk, and a position closes at the signal bar\u2019s close.') + '</p>' +
     '<h2>Pine Script</h2>' +
     '<p class="cap">A translation of the rules tested in Python, so it can be pasted into TradingView. It has not been independently tested there: if the Pine and the Python disagree, the Python is what produced the numbers above.</p>' +
     '<pre class="code">' + esc(s.pine) + '</pre>' +
