@@ -134,6 +134,7 @@ function detailView(s) {
       '<tr><th>Cost per side</th><td>' + esc(s.costNote) + '</td></tr>' +
       (s.exitNote ? '<tr><th>Exit resolution</th><td>' + esc(s.exitNote) + '</td></tr>' : '') +
       (s.barNote ? '<tr><th>Daily bar</th><td>' + esc(s.barNote) + '</td></tr>' : '') +
+      (s.periodNote ? '<tr><th>Period</th><td>' + esc(s.periodNote) + '</td></tr>' : '') +
       (s.rangeNote ? '<tr><th>Across bar constructions</th><td>' + esc(s.rangeNote.text) + '</td></tr>' : '') +
       (s.feelNote ? '<tr><th>Holding it</th><td>average hold ' + s.feelNote.hold + ' bars against ' + s.feelNote.holdWas + ' before; average win ' + rFine(s.feelNote.avgWin) + ' against ' + rFine(s.feelNote.avgWinWas) + ', biggest ' + rFine(s.feelNote.maxWin) + ' against ' + rFine(s.feelNote.maxWinWas) + '; ' + s.feelNote.gaveBack + ' of ' + s.trades + ' trades reach +1.5R and finish below it (against ' + s.feelNote.gaveBackWas + ' of 258 before), and those still average ' + rFine(s.feelNote.gaveBackAvgR) + '.</td></tr>' : '') +
       '<tr><th>Risk per trade</th><td>1% of starting capital, fixed</td></tr>' +

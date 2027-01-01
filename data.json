@@ -711,7 +711,8 @@
   "uwDays": null,
   "neighN": 12,
   "longOnly": true,
-  "pine": "//@version=5\n// Tester: Donchian breakout on Gold (D)\n// Translation of rules tested in Python. NOT independently tested in TradingView.\n// If this and the Python disagree, the Python is what produced the numbers on the page.\nstrategy(\"Tester - Donchian breakout - Gold\", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.01)\n\nriskPct   = 1.0          // per cent of starting capital risked per trade, held constant\natrLen    = 14\nstopMult  = 1.5          // stop distance = 1.5 x ATR(14)\ntargetR   = 1.5          // target = 1.5 x the risk\nstopDist  = stopMult * ta.atr(atrLen)\nqty       = (100000 * riskPct / 100) / stopDist\nlongSig  = close > ta.highest(high, 20)[1]\ncloseSig = close < ta.lowest(low, 10)[1]\nif longSig and strategy.position_size == 0\n    strategy.entry(\"L\", strategy.long, qty=qty)\nif strategy.position_size > 0\n    strategy.exit(\"X\", \"L\", stop=strategy.position_avg_price - stopDist, limit=strategy.position_avg_price + targetR * stopDist)\n    if closeSig\n        strategy.close(\"L\", comment=\"rule exit\")\n"
+  "pine": "//@version=5\n// Tester: Donchian breakout on Gold (D)\n// Translation of rules tested in Python. NOT independently tested in TradingView.\n// If this and the Python disagree, the Python is what produced the numbers on the page.\nstrategy(\"Tester - Donchian breakout - Gold\", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.01)\n\nriskPct   = 1.0          // per cent of starting capital risked per trade, held constant\natrLen    = 14\nstopMult  = 1.5          // stop distance = 1.5 x ATR(14)\ntargetR   = 1.5          // target = 1.5 x the risk\nstopDist  = stopMult * ta.atr(atrLen)\nqty       = (100000 * riskPct / 100) / stopDist\nlongSig  = close > ta.highest(high, 20)[1]\ncloseSig = close < ta.lowest(low, 10)[1]\nif longSig and strategy.position_size == 0\n    strategy.entry(\"L\", strategy.long, qty=qty)\nif strategy.position_size > 0\n    strategy.exit(\"X\", \"L\", stop=strategy.position_avg_price - stopDist, limit=strategy.position_avg_price + targetR * stopDist)\n    if closeSig\n        strategy.close(\"L\", comment=\"rule exit\")\n",
+  "periodNote": "24-year average, 2002-2026, on the CME front-month splice with no roll adjustment. On the same series over the last decade (2016-2026) it reads +0.205R a trade, and five trades carry most of that return; stripping them leaves +0.065R. A roll gap can look like a breakout to this rule, so the figure is being re-measured on a roll-adjusted series."
  },
  {
   "id": "GC-1d-mom20",
@@ -1299,7 +1300,7 @@
    "low": 0.404,
    "high": 0.576,
    "point": 0.576,
-   "text": "+0.40R to +0.58R a trade across the four daily-bar constructions we can build (CME session, and XAU/USD cut at UTC midnight, EST midnight and the 18:00 ET session). The figures on this page are the CME session bar."
+   "text": "Full history, 2002-2026: +0.40R to +0.58R a trade across the four daily-bar constructions we can test (CME session, and XAU/USD cut at UTC midnight, EST midnight and the 18:00 ET session). The figures on this page are the CME session bar."
   },
   "barNote": "CME session bar, 18:00 to 17:00 ET, front-month splice. The change holds on this bar and on no other construction we tested; on the others the gain sits in the top five trades.",
   "feelNote": {
@@ -1313,7 +1314,8 @@
    "gaveBackWas": 18,
    "gaveBackAvgR": 0.344
   },
-  "codeNote": "Entry and exit signals as tested. The stop is 1.5 × ATR(14), there is no profit target, and a position closes on the exit signal, the stop, or after 20 bars."
+  "codeNote": "Entry and exit signals as tested. The stop is 1.5 × ATR(14), there is no profit target, and a position closes on the exit signal, the stop, or after 20 bars.",
+  "periodNote": "24-year average, 2002-2026, on the CME session bar. On the same series over the last decade (2016-2026) the 20-bar hold reads +0.410R a trade; the previous 1.5R target read +0.205R over the same decade."
  },
  {
   "id": "DJI-1d-supertrend",
