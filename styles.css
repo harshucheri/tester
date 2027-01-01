@@ -173,7 +173,7 @@ body[data-theme="table"] .r-num .uw{display:block;font-style:normal;font-size:9.
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 body[data-theme="table"] .empty{margin:0;padding:22px 2px;font-size:14px;color:var(--ink2)}
 
-/* timeframe grid: three bands, tiles carry the count and the best result */
+/* timeframe grid: three bands, tiles carry the timeframe and the count */
 .tfs{display:flex;flex-direction:column;gap:14px;margin:8px 0 6px}
 .band{display:flex;align-items:flex-start;gap:16px}
 .bandlabel{flex:0 0 92px;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;

@@ -105,13 +105,13 @@ function listView() {
 }
 
 function detailView(s) {
-  const years = s.yearly.map(y => '<div class="year' + (y.pct < 0 ? ' neg' : '') + '"><div class="row"><span>' + y.year + '</span><b>' + pct(y.pct) + '</b></div>' + (y.trades ? '<em>' + y.trades + (y.trades === 1 ? ' trade' : ' trades') + '</em>' : '') + '</div>').join('');
+  const years = (s.yearly || []).map(y => '<div class="year' + (y.pct < 0 ? ' neg' : '') + '"><div class="row"><span>' + y.year + '</span><b>' + pct(y.pct) + '</b></div>' + (y.trades ? '<em>' + y.trades + (y.trades === 1 ? ' trade' : ' trades') + '</em>' : '') + '</div>').join('');
   const backTo = s.tfCode || '1d';
   return '<article class="detail">' +
     '<a class="backtop" href="' + tfHref(backTo) + '">\u2190 All ' + tfLabelOf(backTo) + ' strategies</a>' +
     '<h1>' + esc(s.name) + '</h1>' +
     '<p class="fact">' + s.inst + ' \u00b7 ' + esc(s.tfLabel) + ' \u00b7 ' + esc(s.familyLabel) + '</p>' +
-    '<h2>The rules</h2><ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+    '<h2>The rules</h2><ol class="steps">' + (s.steps || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
     '<h2>Equity curve</h2>' +
     '<p class="cap">Running sum of trade results in R, from ' + esc(s.window) + '. 1R is 1 per cent of starting capital, so total per cent equals total R.</p>' +
     axisChart(s.curveR, (s.window.match(/\d{4}/g)||['',''])[0], (s.window.match(/\d{4}/g)||['','']).slice(-1)[0]) +
@@ -158,7 +158,8 @@ function detailView(s) {
 }
 
 function render() {
-  const id = location.hash.replace(/^#\/?/, '');
+  let id = location.hash.replace(/^#\/?/, '');
+  try { id = decodeURIComponent(id); } catch (e) {}
   const s = DATA.find(x => x.id === id);
   const stale = id && !s;
   document.getElementById('view').innerHTML = s ? detailView(s) : (stale ? '<div class="note"><b>That strategy is no longer in the library</b><p>It did not clear the 0.2R per trade bar, so it was cut. The reasons are recorded in the ledger.</p></div>' + listView() : listView());

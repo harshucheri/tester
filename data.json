@@ -1451,7 +1451,12 @@
   "costNote": "1.0 bp per side",
   "family": "mean-reversion",
   "familyLabel": "Mean reversion",
-  "steps": null,
+  "steps": [
+   "Entry: close below the lower Bollinger band (20-day, 2 standard deviations).",
+   "Exit: close back above the 20-day mean.",
+   "Stop: 1.5 x ATR(14) below entry; target 1.5x that risk.",
+   "Long only, one position at a time, daily bars, fills at the close."
+  ],
   "window": "2002-05-13 to 2026-12-31",
   "trades": 154,
   "wins": 84,
@@ -2210,7 +2215,12 @@
   "costNote": "1.0 bp per side",
   "family": "trend",
   "familyLabel": "Trend following",
-  "steps": null,
+  "steps": [
+   "Entry: EMA 9 crosses above EMA 21 while price is above the 50-day mean.",
+   "Exit: EMA 9 crosses back below EMA 21.",
+   "Stop: 1.5 x ATR(14) below entry; target 1.5x that risk.",
+   "Long only, one position at a time, daily bars, fills at the close."
+  ],
   "window": "2002-05-13 to 2026-12-31",
   "trades": 113,
   "wins": 56,
@@ -2586,7 +2596,12 @@
   "costNote": "1.0 bp per side",
   "family": "trend",
   "familyLabel": "Trend following",
-  "steps": null,
+  "steps": [
+   "Entry: Supertrend(10, 3) flips to up.",
+   "Exit: Supertrend flips to down.",
+   "Stop: 1.5 x ATR(14) below entry; target 1.5x that risk.",
+   "Long only, one position at a time, daily bars, fills at the close."
+  ],
   "window": "2002-05-13 to 2026-12-31",
   "trades": 101,
   "wins": 51,
@@ -2962,7 +2977,12 @@
   "costNote": "1.0 bp per side",
   "family": "trend",
   "familyLabel": "Trend following",
-  "steps": null,
+  "steps": [
+   "Entry: Supertrend(10, 3) flips to up.",
+   "Exit: Supertrend flips to down.",
+   "Stop: 1.5 x ATR(14) below entry; target 1.5x that risk.",
+   "Long only, one position at a time, daily bars, fills at the close."
+  ],
   "window": "2002-05-13 to 2026-12-31",
   "trades": 107,
   "wins": 52,
