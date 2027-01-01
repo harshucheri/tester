@@ -124,11 +124,19 @@ function detailView(s) {
       '<tr><th>Average win / loss</th><td>' + rUnit(s.avgWinR) + ' / ' + rUnit(s.avgLossR) + ' <small>(' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + ')</small></td></tr>' +
       (s.openNetExpR == null ? '' : '<tr><th>Realistic fill (next open)</th><td>' + rFine(s.openNetExpR) + ' per trade <small>(' + rUnit(s.openNetNetR) + ' over ' + s.openN + ' trades)</small></td></tr>') +
       (s.openNetExpR == null ? '' : '<tr><th>Theoretical fill (signal close)</th><td>' + rFine(s.expR) + ' per trade <small>(' + rUnit(s.netR) + ' over ' + s.trades + ' trades)</small></td></tr>') +
+      (s.uncappedNetR == null ? '' :
+        '<tr><th>Net per trade, no target cap</th><td>' + rFine(s.uncappedNetR) + ' <small>(' + rUnit(s.uncappedNetTotR) + ' over ' + s.uncappedTrades + ' trades, ' + s.uncappedPerYr + ' a year)</small></td></tr>' +
+        '<tr><th>Net per trade, 1.5R cap</th><td>' + rFine(s.cappedNetR) + ' <small>(what this card showed before; the difference is ' + rFine(s.capSpreadR) + ')</small></td></tr>' +
+        '<tr><th>Uncapped: worst drawdown</th><td>' + rNeg(s.uncappedDdR) + '</td></tr>' +
+        '<tr><th>Uncapped: out of sample / double cost</th><td>' + rFine(s.uncappedOosR) + ' / ' + rFine(s.uncappedDblR) + '</td></tr>' +
+        '<tr><th>Exits, no cap</th><td>' + s.uncappedExits.signal + ' signal, ' + s.uncappedExits.stop + ' stop, ' + s.uncappedExits.target + ' target</td></tr>' +
+        '<tr><th>Exits, 1.5R cap</th><td>' + s.cappedExits.signal + ' signal, ' + s.cappedExits.stop + ' stop, ' + s.cappedExits.target + ' target</td></tr>') +
       '<tr><th>Gross result</th><td>' + (s.grossNetR == null ? '\u2014' : rUnit(s.grossNetR)) + ' <small>(' + (s.grossExpR == null ? '\u2014' : rFine(s.grossExpR) + ' per trade') + ')</small></td></tr>' +
       '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ', ' + rFine(s.expR) + ' per trade)</small></td></tr>' +
       '<tr><th>Worst drawdown</th><td>' + rNeg(s.ddR) + ' <small>(' + pctNeg(s.dd) + ')</small></td></tr>' +
       '<tr><th>Expectancy per trade</th><td>gross ' + (s.grossExpR == null ? '\u2014' : rFine(s.grossExpR)) + ' \u00b7 net ' + rFine(s.expR) + ' <small>(' + pctFine(s.exp) + ')</small></td></tr>' +
-      '<tr><th>Cost per side</th><td>' + esc(s.costNote) + '' + '</td></tr>' +
+      '<tr><th>Cost per side</th><td>' + esc(s.costNote) + '</td></tr>' +
+      (s.exitNote ? '<tr><th>Exit resolution</th><td>' + esc(s.exitNote) + '</td></tr>' : '') +
       '<tr><th>Risk per trade</th><td>1% of starting capital, fixed</td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' ' + esc(s.holdUnit) + '</td></tr>' +
       (s.uwDays ? '<tr><th>Longest time under water</th><td>' + s.uw + ' months <small>(' + s.uwDays + ' days below a previous peak)</small></td></tr>' : '') +
