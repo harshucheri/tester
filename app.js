@@ -30,10 +30,25 @@ function axisChart(values, firstYear, lastYear) {
     '</div>';
 }
 
+const THEME = (document.body && document.body.dataset.theme) || 'editorial';
+
+function rowView(s) {
+  return '<a class="row" href="#/' + s.id + '">' +
+    '<span class="r-name">' + esc(s.name) + '</span>' +
+    '<span class="r-inst">' + esc(s.inst) + '</span>' +
+    '<span class="r-spark">' + sparkline(s.curveR, false) + '</span>' +
+    '<span class="r-num">' + s.trades + '</span>' +
+    '<span class="r-num">' + rFine(s.expR) + '</span>' +
+    '<span class="r-num strong">' + rUnit(s.netR) + '</span>' +
+    '<span class="r-num neg">' + rNeg(s.ddR) + '</span>' +
+    '</a>';
+}
+
 function card(s) {
   return '<a class="card" href="#/' + s.id + '">' +
     '<div class="chead"><h3 class="cname">' + esc(s.name) + '</h3><span class="chip2">' + esc(s.inst) + ' \u00b7 Daily</span></div>' +
     '<div class="hero"><b>' + rUnit(s.netR) + '</b><span>' + pct(s.net) + ' at 0.5% risk</span></div>' +
+    '<p class="win">' + esc(s.window) + '</p>' +
     '<div class="spark">' + sparkline(s.curveR, false) + '</div>' +
     '<div class="quiet"><span>' + rFine(s.expR) + ' per trade \u00b7 ' + s.winRate + '% won \u00b7 ' + s.trades + ' trades</span>' +
     '<span>' + rNeg(s.ddR) + ' worst drawdown \u00b7 ' + (s.rr || '\u2014') + ':1 win/loss</span></div>' +
@@ -41,13 +56,11 @@ function card(s) {
 }
 
 function listView() {
-  const sizing = '<div class="note"><b>How every position is sized</b><p>0.5 per cent of starting capital risked per trade, held constant for the whole test. Position size is worked back from the stop distance, so a volatile setup takes less notional and a quiet one more. 1R is that 0.5 per cent, so total per cent is total R times 0.5.</p></div>';
-  const failed = '<div class="note"><b>What did not make it, and why</b><p>Most of what was tested failed, and it stays in the ledger rather than on this page. RSI(2) made the largest total of anything tested, 103R, and still lost its place: it earns 0.135R a trade and gets there on 764 trades. Below 0.2R a trade, volume is not edge. The FX majors produced nothing that cleared the bar at all - long-only trend and mean reversion have no drift to harvest in a two-sided market, and the spread takes the rest.</p></div>';
-  const intraday = '<div class="note"><b>Nothing intraday has a card</b><p>That is a limit of the data, not a verdict on intraday trading. Free feeds give about one week of 1-minute bars and about two months of 5 to 45-minute bars, far too little to judge a strategy. It does not mean intraday trading has no edge.</p></div>';
   return '<h1>Tester</h1>' +
-    '<p class="lede">' + DATA.length + ' systems that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Every one earns at least 0.2R per trade. The numbers are ours, from raw bars, with no claimed result from anyone else.</p>' +
-    '<p class="count">Ranked by absolute net R. Every window here runs 24 to 25 years, so ranking by R a year gives the same order.</p>' + '<div class="grid">' + DATA.map(card).join('') + '</div>' +
-    '<section class="notes"><h2 class="notes-head">Notes</h2>' + sizing + failed + intraday + '</section>';
+    '<p class="lede">' + DATA.length + ' systems. Net R ranked, 1R is 0.5 per cent of starting capital per trade.</p>' +
+    '<div class="' + (THEME === 'table' ? 'table' : 'grid') + '">' +
+      (THEME === 'table' ? '<div class="table-head"><span>Strategy</span><span>Market</span><span>Equity</span><span>Trades</span><span>R / trade</span><span>Net R</span><span>Worst</span></div>' : '') +
+      DATA.map(THEME === 'table' ? rowView : card).join('') + '</div>';
 }
 
 function detailView(s) {
@@ -56,8 +69,9 @@ function detailView(s) {
     '<h1>' + esc(s.name) + '</h1>' +
     '<p class="fact">' + s.inst + ' \u00b7 Daily \u00b7 ' + esc(s.familyLabel) + '</p>' +
     '<h2>The rules</h2><ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
-    '<h2>Equity curve</h2>' + axisChart(s.curveR, s.window.slice(0, 4), s.window.slice(-4)) +
+    '<h2>Equity curve</h2>' +
     '<p class="cap">Running sum of trade results in R, from ' + esc(s.window) + '. 1R is 0.5 per cent of starting capital, so total per cent is total R times 0.5.</p>' +
+    axisChart(s.curveR, (s.window.match(/\d{4}/g)||['',''])[0], (s.window.match(/\d{4}/g)||['','']).slice(-1)[0]) +
     '<h2>Results on the test window</h2><table class="kv">' +
       '<tr><th>Trades</th><td>' + s.trades + ' (' + s.wins + ' won, ' + s.losses + ' lost)</td></tr>' +
       '<tr><th>Win rate</th><td>' + s.winRate + '%</td></tr>' +

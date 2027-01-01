@@ -81,3 +81,65 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
 .chart .plot{grid-column:2;grid-row:1;height:170px}
 .chart .yaxis{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right;padding:2px 0}
 .chart .xaxis{grid-column:2;grid-row:2;display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums;padding-top:4px}
+
+/* chart spacing fix */
+.chart{margin:10px 0 14px}
+.chart .plot{height:170px}
+.cap{clear:both}
+
+/* number discipline */
+.figs dd,.quiet,.hero b,.year b,table.kv td,.r-num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ---------- theme 2: editorial (default) ---------- */
+body[data-theme="editorial"] .hero b{font-size:clamp(38px,7.5vw,52px)}
+body[data-theme="editorial"] .card{padding:26px}
+
+/* ---------- theme 1: terminal ---------- */
+body[data-theme="terminal"]{--bg:#f2efe6;--card:#f2efe6;--line:#cfc8b8}
+body[data-theme="terminal"] .card{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 4px;gap:8px}
+body[data-theme="terminal"] .grid{gap:0}
+body[data-theme="terminal"] .cname{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:.01em}
+body[data-theme="terminal"] .hero b{font-family:var(--sans);font-size:22px;font-weight:600;color:var(--ink)}
+body[data-theme="terminal"] .hero span{font-size:12px}
+body[data-theme="terminal"] .spark{height:34px}
+body[data-theme="terminal"] .quiet{font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+body[data-theme="terminal"] h1{font-size:26px}
+body[data-theme="terminal"] .lede{font-size:13px;max-width:80ch}
+
+/* ---------- theme 3: technical ---------- */
+body[data-theme="technical"]{--bg:#f7f5ef;--line:#ddd6c6}
+body[data-theme="technical"] .card{border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+body[data-theme="technical"] .cname{font-size:16px;letter-spacing:.02em;text-transform:uppercase;font-family:var(--sans);font-weight:600}
+body[data-theme="technical"] .chip2{border-radius:3px;font-size:10px;letter-spacing:.12em}
+body[data-theme="technical"] .hero b{font-family:var(--sans);font-size:26px;font-weight:600;color:var(--ink)}
+body[data-theme="technical"] .hero span{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+body[data-theme="technical"] .quiet{font-size:11.5px}
+body[data-theme="technical"] .spark{height:70px;border-bottom:1px solid var(--line)}
+body[data-theme="technical"] h1{font-size:30px}
+body[data-theme="technical"] .note{border-radius:3px;border-left-width:2px}
+
+/* ---------- theme 4: table ---------- */
+body[data-theme="table"] .table{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid var(--line)}
+body[data-theme="table"] .row{display:grid;grid-template-columns:1.5fr .9fr 1.2fr .5fr .7fr .8fr .8fr;gap:14px;align-items:center;
+  padding:12px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;font-size:14px}
+body[data-theme="table"] .row:hover{background:var(--card)}
+body[data-theme="table"] .r-name{font-family:var(--serif);font-size:17px}
+body[data-theme="table"] .r-inst{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
+body[data-theme="table"] .r-spark{height:34px}
+body[data-theme="table"] .r-spark svg{width:100%;height:100%}
+body[data-theme="table"] .r-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+body[data-theme="table"] .r-num.strong{color:var(--teal);font-weight:600;font-size:15px}
+body[data-theme="table"] .r-num.neg{color:var(--neg)}
+body[data-theme="table"] .table-head{display:grid;grid-template-columns:1.5fr .9fr 1.2fr .5fr .7fr .8fr .8fr;gap:14px;
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink2);padding:0 6px 8px}
+body[data-theme="table"] .table-head span:nth-child(n+4){text-align:right}
+@media(max-width:760px){body[data-theme="table"] .row,body[data-theme="table"] .table-head{grid-template-columns:1.4fr .9fr .9fr}
+ body[data-theme="table"] .r-spark,body[data-theme="table"] .table-head span:nth-child(3){display:none}}
+.card{transition:border-color .12s ease, transform .12s ease}
+.card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.card:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.row{transition:background .1s ease}
+.chart{margin:6px 0 18px;clear:both}
+.chart .plot svg{width:100%;height:100%;display:block}
+.chart .plot{overflow:hidden}
+.win{margin:0;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
