@@ -27,12 +27,10 @@ function tabs() {
     '<div class="band"><span class="bandlabel">' + label + '</span><div class="tiles">' +
     codes.map(c => {
       const rows = DATA.filter(s => (s.tfCode || '1d') === c);
-      const best = rows.length ? Math.max.apply(null, rows.map(r => r.netR)) : null;
       const on = c === CUR ? ' on' : (rows.length ? '' : ' off');
       return '<a class="tile' + on + '" href="' + tfHref(c) + '">' +
         '<b>' + tfLabelOf(c) + '</b>' +
         '<span>' + rows.length + (rows.length === 1 ? ' system' : ' systems') + '</span>' +
-        (best === null ? '' : '<em>best ' + rUnit(best) + '</em>') +
         '</a>';
     }).join('') + '</div></div>').join('') + '</nav>';
 }
