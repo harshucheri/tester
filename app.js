@@ -2,6 +2,8 @@ let DATA = [];
 const BUILT = "2027-01-01";
 const pct = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + '%';
 const pctNeg = n => '\u2212' + Math.abs(n).toFixed(2) + '%';
+const rUnit = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1) + 'R';
+const rNeg = n => '\u2212' + Math.abs(n).toFixed(1) + 'R';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let state = { inst: 'all', fam: 'all' };
 
@@ -20,13 +22,13 @@ function card(s) {
   return '<a class="card" href="#/' + s.id + '">' +
     '<div class="chead"><h3 class="cname">' + esc(s.name) + '</h3><span class="chip2">' + s.inst + ' \u00b7 Daily</span></div>' +
     '<p class="rules">' + esc(s.steps[0]) + ' ' + esc(s.steps[1]) + '</p>' +
-    '<div class="spark">' + sparkline(s.curve, false) + '</div>' +
+    '<div class="spark">' + sparkline(s.curveR, false) + '</div>' +
     '<dl class="figs">' +
-      '<div><dt>Net return</dt><dd>' + pct(s.net) + '</dd></div>' +
-      '<div><dt>Worst drawdown</dt><dd>' + pctNeg(s.dd) + '</dd></div>' +
+      '<div><dt>Net return</dt><dd>' + rUnit(s.netR) + '<small>' + pct(s.net) + '</small></dd></div>' +
+      '<div><dt>Worst drawdown</dt><dd>' + rNeg(s.ddR) + '<small>' + pctNeg(s.dd) + '</small></dd></div>' +
       '<div><dt>Win rate</dt><dd>' + s.winRate + '%</dd></div>' +
       '<div><dt>Avg win / avg loss</dt><dd>' + (s.rr || '\u2014') + ':1</dd></div>' +
-      '<div><dt>Per trade</dt><dd>' + pct(s.exp) + '</dd></div>' +
+      '<div><dt>Per trade</dt><dd>' + rUnit(s.expR) + '<small>' + pct(s.exp) + '</small></dd></div>' +
       '<div><dt>Trades</dt><dd>' + s.trades + '</dd></div>' +
     '</dl><span class="more">Rules, years and code \u2192</span></a>';
 }
@@ -36,9 +38,9 @@ function listView() {
   const chip = (label, val, key) => '<button class="chip" aria-pressed="' + (state[key] === val) + '" data-k="' + key + '" data-v="' + val + '">' + label + '</button>';
   const fams = [...new Set(DATA.map(s => s.family))];
   return '<h1>Tester</h1>' +
-    '<p class="lede">Gold and Nasdaq systems that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Everything that failed stays in the ledger and never appears here. The numbers are ours, not anyone else\u2019s.</p>' +
+    '<p class="lede">Systems across FX pairs, equity indices, gold, Nasdaq and crude that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Everything that failed stays in the ledger and never appears here. The numbers are ours, not anyone else\u2019s.</p>' +
     '<div class="filters">' +
-      '<div class="fgroup"><span class="flabel">Instrument</span><div class="frow">' + chip('Both','all','inst') + chip('Gold','gold','inst') + chip('Nasdaq','nasdaq','inst') + '</div></div>' +
+      '<div class="fgroup"><span class="flabel">Instrument</span><div class="frow">' + chip('All','all','inst') + chip('FX','fx','inst') + chip('Indices','index','inst') + chip('Commodities','commodity','inst') + '</div></div>' +
       '<div class="fgroup"><span class="flabel">Family</span><div class="frow">' + chip('All','all','fam') + fams.map(f => chip(f === 'mean-reversion' ? 'Mean reversion' : f.charAt(0).toUpperCase() + f.slice(1), f, 'fam')).join('') + '</div></div>' +
     '</div>' +
     '<p class="count">' + shown.length + ' of ' + DATA.length + ' strategies shown, sorted by net result over the test window.</p>' +
@@ -49,43 +51,43 @@ function listView() {
 }
 
 function detailView(s) {
-  const years = s.yearly.map(y => '<div class="year' + (y.pct < 0 ? ' neg' : '') + '"><div class="row"><span>' + y.year + '</span><b>' + pct(y.pct) + '</b></div><em>' + y.trades + (y.trades === 1 ? ' trade' : ' trades') + '</em></div>').join('');
+  const years = s.yearly.map(y => '<div class="year' + (y.pct < 0 ? ' neg' : '') + '"><div class="row"><span>' + y.year + '</span><b>' + pct(y.pct) + '</b></div>' + (y.trades ? '<em>' + y.trades + (y.trades === 1 ? ' trade' : ' trades') + '</em>' : '') + '</div>').join('');
   return '<article class="detail">' +
     '<h1>' + esc(s.name) + '</h1>' +
     '<p class="fact">' + s.inst + ' \u00b7 Daily \u00b7 ' + esc(s.familyLabel) + '</p>' +
     '<h2>The rules</h2><ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
-    '<h2>Equity curve</h2><div class="big">' + sparkline(s.curve, true) + '</div>' +
-    '<p class="cap">Running sum of trade results, in per cent of starting capital, from ' + esc(s.window) + '.</p>' +
+    '<h2>Equity curve</h2><div class="big">' + sparkline(s.curveR, true) + '</div>' +
+    '<p class="cap">Running sum of trade results in R, from ' + esc(s.window) + '. 1R is 0.5 per cent of starting capital, so total per cent is total R times 0.5.</p>' +
     '<h2>Results on the test window</h2><table class="kv">' +
       '<tr><th>Trades</th><td>' + s.trades + ' (' + s.wins + ' won, ' + s.losses + ' lost)</td></tr>' +
       '<tr><th>Win rate</th><td>' + s.winRate + '%</td></tr>' +
       '<tr><th>Average win / average loss</th><td>' + (s.rr || '\u2014') + ':1</td></tr>' +
       '<tr><th>Planned</th><td>1.5R target against a 1.5 ATR stop</td></tr>' +
-      '<tr><th>Average win / loss</th><td>' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + '</td></tr>' +
-      '<tr><th>Net return</th><td>' + pct(s.net) + '</td></tr>' +
-      '<tr><th>Worst drawdown</th><td>' + pctNeg(s.dd) + '</td></tr>' +
-      '<tr><th>Average per trade</th><td>' + pct(s.exp) + '</td></tr>' +
+      '<tr><th>Average win / loss</th><td>' + rUnit(s.avgWinR) + ' / ' + rUnit(s.avgLossR) + ' <small>(' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + ')</small></td></tr>' +
+      '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
+      '<tr><th>Worst drawdown</th><td>' + rNeg(s.ddR) + ' <small>(' + pctNeg(s.dd) + ')</small></td></tr>' +
+      '<tr><th>Expectancy per trade</th><td>' + rUnit(s.expR) + ' <small>(' + pct(s.exp) + ')</small></td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' days</td></tr>' +
     '</table>' +
     '<p class="cap">One position at a time, fills at the daily close, 0.01% cost per side (\u20b910 on \u20b91,00,000, \u20b920 round trip). Position sized so the stop risks 0.5% of starting capital.</p>' +
     '<p class="cap">The planned target is 1.5R against a 1.5 ATR stop, but most trades leave through the exit rule before the target is reached, so the win / loss ratio above is realised, not planned. Where it sits below 1, the win rate carries the result; the per-trade figure is the expectancy after costs.</p>' +
     '<h2>Year by year</h2><div class="years">' + years + '</div>' +
-    '<p class="cap">Net result per calendar year in per cent of starting capital, with the number of trades behind it. ' + s.posY + ' of ' + s.nY + ' years positive.</p>' +
+    '<p class="cap">Net result per calendar year in R, with the number of trades behind it. ' + s.posY + ' of ' + s.nY + ' years positive.</p>' +
     '<h2>In-sample and unseen</h2><table class="kv">' +
-      '<tr><th>In-sample, 2002 to 2021</th><td>' + pct(s.isNet) + '</td></tr>' +
-      '<tr><th>Out-of-sample, 2022 to 2026</th><td>' + pct(s.oosNet) + '</td></tr>' +
+      '<tr><th>In-sample, 2002 to 2021</th><td>' + rUnit(s.isR) + ' <small>(' + pct(s.isNet) + ')</small></td></tr>' +
+      '<tr><th>Out-of-sample, 2022 to 2026</th><td>' + rUnit(s.oosR) + ' <small>(' + pct(s.oosNet) + ')</small></td></tr>' +
       '<tr><th>Out-of-sample trades</th><td>' + s.oosTrades + ', ' + (s.oosWr || 0) + '% won</td></tr>' +
-      '<tr><th>Out-of-sample drawdown</th><td>' + pctNeg(s.oosDd) + '</td></tr>' +
+      '<tr><th>Out-of-sample drawdown</th><td>' + rNeg(s.oosDdR) + ' <small>(' + pctNeg(s.oosDd) + ')</small></td></tr>' +
     '</table><p class="cap">The rules were fixed before the 2022 to 2026 window was run. Nothing was retuned on it.</p>' +
     '<h2>Costs and neighbouring settings</h2><table class="kv">' +
-      '<tr><th>At 0.01% per side</th><td>' + pct(s.net) + '</td></tr>' +
-      '<tr><th>At 0.02% per side</th><td>' + pct(s.twoBp) + '</td></tr>' +
+      '<tr><th>At the stated cost</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
+      '<tr><th>At double the cost</th><td>' + rUnit(s.twoBpR) + ' <small>(' + pct(s.twoBp) + ')</small></td></tr>' +
       '<tr><th>Neighbouring settings</th><td>' + Math.round(s.neigh * 100) + '% of 12 stop and target variants also profitable out of sample</td></tr>' +
     '</table>' +
     '<h2>Compared with simply holding</h2><table class="kv">' +
       '<tr><th>Buy and hold, same window</th><td>+' + s.bh.total_pct + '%</td></tr>' +
       '<tr><th>Its worst drawdown</th><td>' + s.bh.max_dd_pct + '%</td></tr>' +
-      '<tr><th>This system</th><td>' + pct(s.net) + ' with a ' + pctNeg(s.dd) + ' drawdown</td></tr>' +
+      '<tr><th>This system</th><td>' + rUnit(s.netR) + ' (' + pct(s.net) + ') with a ' + rNeg(s.ddR) + ' drawdown</td></tr>' +
     '</table><p class="cap">Every strategy here only buys. Part of each result is the instrument\u2019s own rise over the window, so read the drawdown and the unseen column next to the total.</p>' +
     '<h2>Code</h2><pre class="code">' + esc(s.code) + '</pre>' +
     '<p class="cap">Entry and exit signals as tested. The stop is 1.5 \u00d7 ATR(14), the target 1.5\u00d7 that risk, and a position closes at the signal bar\u2019s close.</p>' +
