@@ -5,6 +5,7 @@ const pctNeg = n => '\u2212' + Math.abs(n).toFixed(1) + '%';
 const rUnit = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1) + 'R';
 const rNeg = n => '\u2212' + Math.abs(n).toFixed(1) + 'R';
 const rFine = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + 'R';
+const pctFine = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + '%';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let state = { inst: 'all', fam: 'all' };
 
