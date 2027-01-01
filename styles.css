@@ -162,8 +162,6 @@ body[data-theme="table"] .r-num .uw{display:block;font-style:normal;font-size:9.
 
 .tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);
   padding:0 0 10px;margin:4px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  /* A tab cut off at either end is the strip saying there is more, not a rendering fault: fade the last
-     14px at both ends so a half-word reads as continuing off-screen rather than as a clipped label. */
   -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
   mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
   scroll-padding-inline:14px}
@@ -174,3 +172,26 @@ body[data-theme="table"] .r-num .uw{display:block;font-style:normal;font-size:9.
 .tab:hover{color:var(--ink);border-color:var(--ink2)}
 .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 body[data-theme="table"] .empty{margin:0;padding:22px 2px;font-size:14px;color:var(--ink2)}
+
+/* timeframe grid: three bands, tiles carry the count and the best result */
+.tfs{display:flex;flex-direction:column;gap:14px;margin:8px 0 6px}
+.band{display:flex;align-items:flex-start;gap:16px}
+.bandlabel{flex:0 0 92px;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink2);padding-top:9px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{display:block;min-width:112px;border:1px solid var(--line);border-radius:9px;padding:7px 11px 8px;
+  text-decoration:none;color:var(--ink);background:transparent;transition:border-color .1s ease,background .1s ease}
+.tile b{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.01em}
+.tile span{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.tile em{display:block;font-style:normal;font-size:11px;color:var(--teal);margin-top:2px;font-variant-numeric:tabular-nums}
+.tile:hover{border-color:var(--ink2)}
+.tile.on{background:var(--ink);border-color:var(--ink)}
+.tile.on b,.tile.on span,.tile.on em{color:var(--bg)}
+.tile.on span{opacity:.8}
+.tile.off{opacity:.5}
+.tile.off em{display:none}
+@media(max-width:760px){
+  .band{flex-direction:column;gap:7px}
+  .bandlabel{flex:0 0 auto;padding-top:0}
+  .tile{min-width:0;flex:1 1 44%}
+}

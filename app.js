@@ -18,10 +18,23 @@ const tfHref = c => (c === '1d' ? 'index.html' : c + '.html');
 const rowsHere = () => DATA.filter(s => (s.tfCode || '1d') === CUR);
 
 function tabs() {
-  return '<nav class="tabs">' + TFS.map(([c, l]) => {
-    const n = DATA.filter(s => (s.tfCode || '1d') === c).length;
-    return '<a class="tab' + (c === CUR ? ' on' : '') + '" href="' + tfHref(c) + '">' + l + ' (' + n + ')</a>';
-  }).join('') + '</nav>';
+  const bands = [
+    ['Minutes', ['1m', '3m', '5m', '15m', '30m', '45m']],
+    ['Hours', ['1h', '2h', '3h', '4h']],
+    ['Days and above', ['1d', '1w', '1mo']]
+  ];
+  return '<nav class="tfs">' + bands.map(([label, codes]) =>
+    '<div class="band"><span class="bandlabel">' + label + '</span><div class="tiles">' +
+    codes.map(c => {
+      const rows = DATA.filter(s => (s.tfCode || '1d') === c);
+      const best = rows.length ? Math.max.apply(null, rows.map(r => r.netR)) : null;
+      const on = c === CUR ? ' on' : (rows.length ? '' : ' off');
+      return '<a class="tile' + on + '" href="' + tfHref(c) + '">' +
+        '<b>' + tfLabelOf(c) + '</b>' +
+        '<span>' + rows.length + (rows.length === 1 ? ' system' : ' systems') + '</span>' +
+        (best === null ? '' : '<em>best ' + rUnit(best) + '</em>') +
+        '</a>';
+    }).join('') + '</div></div>').join('') + '</nav>';
 }
 
 function sparkline(values, big) {
@@ -45,8 +58,6 @@ function axisChart(values, firstYear, lastYear) {
     '<div class="xaxis"><span>' + firstYear + '</span><span>' + lastYear + '</span></div>' +
     '</div>';
 }
-
-const THEME = (document.body && document.body.dataset.theme) || 'editorial';
 
 function winRange(s) {
   const y = s.window.match(/\d{4}/g) || [];
@@ -111,15 +122,14 @@ function detailView(s) {
       '<tr><th>Average win / loss</th><td>' + rUnit(s.avgWinR) + ' / ' + rUnit(s.avgLossR) + ' <small>(' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + ')</small></td></tr>' +
       '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
       '<tr><th>Worst drawdown</th><td>' + rNeg(s.ddR) + ' <small>(' + pctNeg(s.dd) + ')</small></td></tr>' +
-      '<tr><th>Expectancy per trade</th><td>' + rUnit(s.expR) + ' <small>(' + pct(s.exp) + ')</small></td></tr>' +
+      '<tr><th>Expectancy per trade</th><td>' + rFine(s.expR) + ' <small>(' + pct(s.exp) + ')</small></td></tr>' +
+      '<tr><th>Cost per side</th><td>' + esc(s.costNote) + '</td></tr>' +
+      '<tr><th>Risk per trade</th><td>1% of starting capital, fixed</td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' ' + esc(s.holdUnit) + '</td></tr>' +
       (s.uwDays ? '<tr><th>Longest time under water</th><td>' + s.uw + ' months <small>(' + s.uwDays + ' days below a previous peak)</small></td></tr>' : '') +
       (s.scope ? '<tr><th>Instrument scope</th><td>' + esc(s.scope) + '</td></tr>' : '') +
     '</table>' +
-    '<p class="cap">One position at a time, fills at the ' + (s.tfLabel === 'Daily' ? 'daily close' : 'four-hour close') + ', cost ' + esc(s.costNote) + '. Position sized so the stop risks 1% of starting capital.</p>' +
-    '<p class="cap">' + (s.longOnly
-      ? 'The planned target is 1.5R against a 1.5 ATR stop, but most trades leave through the exit rule before the target is reached, so the win / loss ratio above is realised, not planned. Where it sits below 1, the win rate carries the result; the per-trade figure is the expectancy after costs.'
-      : 'The target is 1R against a 2.0 ATR stop and trades leave on the opposite flip as well, so the win / loss ratio above is realised, not planned. The system is long and short, and the per-trade figure is the expectancy after costs.') + '</p>' +
+
     '<h2>Year by year</h2><div class="years">' + years + '</div>' +
     '<p class="cap">Net result per calendar year in R, with the number of trades behind it. ' + s.posY + ' of ' + s.nY + ' years positive.</p>' +
     '<h2>In-sample and unseen</h2><table class="kv">' +
@@ -127,7 +137,7 @@ function detailView(s) {
       '<tr><th>Out-of-sample, ' + esc(s.oosLabel) + '</th><td>' + rUnit(s.oosR) + ' <small>(' + pct(s.oosNet) + ')</small></td></tr>' +
       '<tr><th>Out-of-sample trades</th><td>' + s.oosTrades + ', ' + (s.oosWr || 0) + '% won</td></tr>' +
       '<tr><th>Out-of-sample drawdown</th><td>' + rNeg(s.oosDdR) + ' <small>(' + pctNeg(s.oosDd) + ')</small></td></tr>' +
-    '</table><p class="cap">The rules were fixed before the ' + esc(s.oosLabel) + ' window was run. Nothing was retuned on it.</p>' +
+    '</table>' +
     '<h2>Costs and neighbouring settings</h2><table class="kv">' +
       '<tr><th>At the stated cost</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
       '<tr><th>At double the cost</th><td>' + rUnit(s.twoBpR) + ' <small>(' + pct(s.twoBp) + ')</small></td></tr>' +
@@ -137,9 +147,7 @@ function detailView(s) {
       '<tr><th>Buy and hold, same window</th><td>+' + s.bh.total_pct + '%</td></tr>' +
       '<tr><th>Its worst drawdown</th><td>' + s.bh.max_dd_pct + '%</td></tr>' +
       '<tr><th>This system</th><td>' + rUnit(s.netR) + ' (' + pct(s.net) + ') with a ' + rNeg(s.ddR) + ' drawdown</td></tr>' +
-    '</table><p class="cap">' + (s.longOnly
-      ? 'Every strategy here only buys. Part of each result is the instrument\u2019s own rise over the window, so read the drawdown and the unseen column next to the total.'
-      : 'This one trades both directions, so the buy and hold figure is the market\u2019s own move over the same window rather than the source of the result.') + '</p>' +
+    '</table>' +
     '<h2>Code</h2><pre class="code">' + esc(s.code) + '</pre>' +
     '<p class="cap">Entry and exit signals as tested. The stop is 1.5 \u00d7 ATR(14), the target 1.5\u00d7 that risk, and a position closes at the signal bar\u2019s close.</p>' +
     '<h2>Pine Script</h2>' +
@@ -158,8 +166,6 @@ function render() {
       state[b.dataset.k] = b.dataset.v; render();
     }));
   }
-  const on = document.querySelector('.tab.on');
-  if (on) { const nav = on.parentElement; nav.scrollLeft = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2; }
   window.scrollTo(0, 0);
 }
 
