@@ -4,6 +4,7 @@ const pct = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) 
 const pctNeg = n => '\u2212' + Math.abs(n).toFixed(2) + '%';
 const rUnit = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1) + 'R';
 const rNeg = n => '\u2212' + Math.abs(n).toFixed(1) + 'R';
+const rFine = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + 'R';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let state = { inst: 'all', fam: 'all' };
 
@@ -20,35 +21,21 @@ function sparkline(values, big) {
 
 function card(s) {
   return '<a class="card" href="#/' + s.id + '">' +
-    '<div class="chead"><h3 class="cname">' + esc(s.name) + '</h3><span class="chip2">' + s.inst + ' \u00b7 Daily</span></div>' +
-    '<p class="rules">' + esc(s.steps[0]) + ' ' + esc(s.steps[1]) + '</p>' +
+    '<div class="chead"><h3 class="cname">' + esc(s.name) + '</h3><span class="chip2">' + esc(s.inst) + ' \u00b7 Daily</span></div>' +
+    '<div class="hero"><b>' + rUnit(s.netR) + '</b><span>' + pct(s.net) + ' at 0.5% risk</span></div>' +
     '<div class="spark">' + sparkline(s.curveR, false) + '</div>' +
-    '<dl class="figs">' +
-      '<div><dt>Net return</dt><dd>' + rUnit(s.netR) + '<small>' + pct(s.net) + '</small></dd></div>' +
-      '<div><dt>Worst drawdown</dt><dd>' + rNeg(s.ddR) + '<small>' + pctNeg(s.dd) + '</small></dd></div>' +
-      '<div><dt>Win rate</dt><dd>' + s.winRate + '%</dd></div>' +
-      '<div><dt>Avg win / avg loss</dt><dd>' + (s.rr || '\u2014') + ':1</dd></div>' +
-      '<div><dt>Per trade</dt><dd>' + rUnit(s.expR) + '<small>' + pct(s.exp) + '</small></dd></div>' +
-      '<div><dt>Trades</dt><dd>' + s.trades + '</dd></div>' +
-    '</dl><span class="more">Rules, years and code \u2192</span></a>';
+    '<div class="quiet"><span>' + rFine(s.expR) + ' per trade \u00b7 ' + s.winRate + '% won \u00b7 ' + s.trades + ' trades</span>' +
+    '<span>' + rNeg(s.ddR) + ' worst drawdown \u00b7 ' + (s.rr || '\u2014') + ':1 win/loss</span></div>' +
+    '</a>';
 }
 
 function listView() {
-  const shown = DATA.filter(s => (state.inst === 'all' || s.instKey === state.inst) && (state.fam === 'all' || s.family === state.fam));
-  const chip = (label, val, key) => '<button class="chip" aria-pressed="' + (state[key] === val) + '" data-k="' + key + '" data-v="' + val + '">' + label + '</button>';
-  const fams = [...new Set(DATA.map(s => s.family))];
   return '<h1>Tester</h1>' +
-    '<p class="lede">Systems across FX pairs, equity indices, gold, Nasdaq and crude that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Everything that failed stays in the ledger and never appears here. The numbers are ours, not anyone else\u2019s.</p>' +
-    '<div class="filters">' +
-      '<div class="fgroup"><span class="flabel">Instrument</span><div class="frow">' + chip('All','all','inst') + chip('FX','fx','inst') + chip('Indices','index','inst') + chip('Commodities','commodity','inst') + '</div></div>' +
-      '<div class="fgroup"><span class="flabel">Family</span><div class="frow">' + chip('All','all','fam') + fams.map(f => chip(f === 'mean-reversion' ? 'Mean reversion' : f.charAt(0).toUpperCase() + f.slice(1), f, 'fam')).join('') + '</div></div>' +
-    '</div>' +
-    '<p class="count">' + shown.length + ' of ' + DATA.length + ' strategies shown, sorted by net result over the test window.</p>' +
-    '<div class="note"><b>How every position is sized</b><p>0.5 per cent of starting capital risked per trade, held constant for the whole test. Position size is worked back from the stop distance, so a volatile setup takes less notional and a quiet one more. Results are a running sum in per cent of that capital, with no compounding.</p></div>' +
-    '<div class="note"><b>What did not make it, and why</b><p>The FX majors - EUR/USD, GBP/USD, USD/CHF, NZD/USD, USD/CAD - produced nothing that cleared the bar. Long-only trend and mean reversion have no drift to harvest in a two-sided market, and the spread takes the rest. The JPY crosses survived because they trended hard for the whole window. The equity indices passed on the same long-only drift that carries gold and Nasdaq, which is why the buy-and-hold line sits on every card.</p></div>' +
-    '<div class="note"><b>Nothing intraday has a card</b><p>That is a limit of the data, not a verdict on intraday trading. Free feeds give about one week of 1-minute bars and about two months of 5 to 45-minute bars, far too little to judge a strategy. It does not mean intraday trading has no edge.</p></div>' +
-    (shown.length ? '<div class="grid">' + shown.map(card).join('') + '</div>'
-                  : '<div class="note"><b>Nothing matches these filters</b><p>Clear one of them to see the rest of the library.</p></div>');
+    '<p class="lede">Six systems that survived a window they were not tuned on, neighbouring settings, and double the assumed cost. Every one earns at least 0.2R per trade. The numbers are ours, from raw bars, with no claimed result from anyone else.</p>' +
+    '<div class="note"><b>How every position is sized</b><p>0.5 per cent of starting capital risked per trade, held constant for the whole test. Position size is worked back from the stop distance, so a volatile setup takes less notional and a quiet one more. 1R is that 0.5 per cent, so total per cent is total R times 0.5.</p></div>' +
+    '<div class="grid">' + DATA.map(card).join('') + '</div>' +
+    '<div class="note"><b>What did not make it, and why</b><p>Most of what was tested failed, and it stays in the ledger rather than on this page. RSI(2) made the largest total of anything tested, 103R, and still lost its place: it earns 0.135R a trade and gets there on 764 trades. Below 0.2R a trade, volume is not edge. The FX majors produced nothing that cleared the bar at all - long-only trend and mean reversion have no drift to harvest in a two-sided market, and the spread takes the rest.</p></div>' +
+    '<div class="note"><b>Nothing intraday has a card</b><p>That is a limit of the data, not a verdict on intraday trading. Free feeds give about one week of 1-minute bars and about two months of 5 to 45-minute bars, far too little to judge a strategy. It does not mean intraday trading has no edge.</p></div>';
 }
 
 function detailView(s) {
