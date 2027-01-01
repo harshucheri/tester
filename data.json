@@ -9,6 +9,9 @@
   "grossNetR": 76.1,
   "grossExpR": 0.321,
   "costPerTradeR": 0.011,
+  "openNetExpR": 0.291,
+  "openNetNetR": 68.9,
+  "openN": 237,
   "family": "momentum",
   "familyLabel": "Momentum",
   "steps": [
@@ -395,6 +398,9 @@
   "grossNetR": 72.1,
   "grossExpR": 0.501,
   "costPerTradeR": 0.008,
+  "openNetExpR": 0.487,
+  "openNetNetR": 70.1,
+  "openN": 144,
   "family": "mean-reversion",
   "familyLabel": "Mean reversion",
   "steps": [
@@ -781,6 +787,9 @@
   "grossNetR": 72.4,
   "grossExpR": 0.332,
   "costPerTradeR": 0.011,
+  "openNetExpR": 0.302,
+  "openNetNetR": 65.8,
+  "openN": 218,
   "family": "trend",
   "familyLabel": "Trend following",
   "steps": [
@@ -1167,6 +1176,9 @@
   "grossNetR": 34.5,
   "grossExpR": 0.293,
   "costPerTradeR": 0.011,
+  "openNetExpR": 0.234,
+  "openNetNetR": 27.6,
+  "openN": 118,
   "family": "trend",
   "familyLabel": "Trend following",
   "steps": [
@@ -1553,6 +1565,9 @@
   "grossNetR": 27.5,
   "grossExpR": 0.243,
   "costPerTradeR": 0.013,
+  "openNetExpR": 0.233,
+  "openNetNetR": 26.3,
+  "openN": 113,
   "family": "trend",
   "familyLabel": "Trend following",
   "steps": [
@@ -1937,6 +1952,9 @@
   "grossNetR": 24.8,
   "grossExpR": 0.245,
   "costPerTradeR": 0.013,
+  "openNetExpR": 0.245,
+  "openNetNetR": 24.8,
+  "openN": 101,
   "family": "trend",
   "familyLabel": "Trend following",
   "steps": [
@@ -2321,6 +2339,9 @@
   "grossNetR": 22.8,
   "grossExpR": 0.213,
   "costPerTradeR": 0.013,
+  "openNetExpR": 0.226,
+  "openNetNetR": 24.2,
+  "openN": 107,
   "family": "trend",
   "familyLabel": "Trend following",
   "steps": [

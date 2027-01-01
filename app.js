@@ -67,6 +67,7 @@ function rowView(s) {
   return '<a class="row" href="#/' + s.id + '">' +
     '<span class="r-name">' + (s.tfLabel !== 'Daily' ? '<span class="tfbadge">' + esc(s.tfLabel) + '</span>' : '') + esc(s.name) + '</span>' +
     '<span class="r-inst">' + esc(s.inst) + '</span>' +
+    '<span class="r-num">' + (s.grossNetR == null ? '\u2014' : rUnit(s.grossNetR)) + '</span>' +
     '<span class="r-num strong">' + rUnit(s.netR) + '</span>' +
     '<span class="r-num">' + pct(s.net) + '</span>' +
     '<span class="r-num">' + rFine(s.expR) + '</span>' +
@@ -93,7 +94,7 @@ function card(s) {
 function listView() {
   const rows = rowsHere();
   const label = tfLabelOf(CUR);
-  const head = '<div class="table-head"><span>Strategy</span><span>Market</span><span>Net R</span><span>Per cent</span><span>R / trade</span><span>Win</span><span>Trades</span><span>Worst dd</span><span>Window</span><span>Equity</span></div>';
+  const head = '<div class="table-head"><span>Strategy</span><span>Market</span><span>Gross R</span><span>Net R</span><span>Per cent</span><span>R / trade</span><span>Win</span><span>Trades</span><span>Worst dd</span><span>Window</span><span>Equity</span></div>';
   const body = rows.length
     ? '<div class="table">' + head + rows.map(rowView).join('') + '</div>'
     : '<div class="table">' + head + '<p class="empty">Nothing has cleared the bar at ' + label + ' yet.</p></div>';
@@ -121,6 +122,8 @@ function detailView(s) {
       '<tr><th>Average win / average loss</th><td>' + (s.rr || '\u2014') + ':1</td></tr>' +
       '<tr><th>Planned</th><td>' + esc(s.planLine) + '</td></tr>' +
       '<tr><th>Average win / loss</th><td>' + rUnit(s.avgWinR) + ' / ' + rUnit(s.avgLossR) + ' <small>(' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + ')</small></td></tr>' +
+      (s.openNetExpR == null ? '' : '<tr><th>Realistic fill (next open)</th><td>' + rFine(s.openNetExpR) + ' per trade <small>(' + rUnit(s.openNetNetR) + ' over ' + s.openN + ' trades)</small></td></tr>') +
+      (s.openNetExpR == null ? '' : '<tr><th>Theoretical fill (signal close)</th><td>' + rFine(s.expR) + ' per trade <small>(' + rUnit(s.netR) + ' over ' + s.trades + ' trades)</small></td></tr>') +
       '<tr><th>Gross result</th><td>' + (s.grossNetR == null ? '\u2014' : rUnit(s.grossNetR)) + ' <small>(' + (s.grossExpR == null ? '\u2014' : rFine(s.grossExpR) + ' per trade') + ')</small></td></tr>' +
       '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ', ' + rFine(s.expR) + ' per trade)</small></td></tr>' +
       '<tr><th>Worst drawdown</th><td>' + rNeg(s.ddR) + ' <small>(' + pctNeg(s.dd) + ')</small></td></tr>' +
