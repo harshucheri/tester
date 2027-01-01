@@ -161,7 +161,12 @@ body[data-theme="table"] .r-num .uw{display:block;font-style:normal;font-size:9.
 @media(max-width:760px){.tfbadge{font-size:9px;padding:1px 4px;margin-right:5px;letter-spacing:.06em}}
 
 .tabs{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line);
-  padding:0 0 10px;margin:4px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  padding:0 0 10px;margin:4px 0 0;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  /* A tab cut off at either end is the strip saying there is more, not a rendering fault: fade the last
+     14px at both ends so a half-word reads as continuing off-screen rather than as a clipped label. */
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+  scroll-padding-inline:14px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
   color:var(--ink2);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:999px;
