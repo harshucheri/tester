@@ -2,7 +2,7 @@
    Network-first for everything. HTML and data.json are never cached: the app is judged
    off the live screen and a stale card is worse than no install.
    Only the install icons are cached, so the home-screen icon survives a cold start. */
-const ICONS = 'tester-icons-v1';
+const ICONS = 'tester-icons-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
