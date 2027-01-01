@@ -45,6 +45,7 @@ function listView() {
     '</div>' +
     '<p class="count">' + shown.length + ' of ' + DATA.length + ' strategies shown, sorted by net result over the test window.</p>' +
     '<div class="note"><b>How every position is sized</b><p>0.5 per cent of starting capital risked per trade, held constant for the whole test. Position size is worked back from the stop distance, so a volatile setup takes less notional and a quiet one more. Results are a running sum in per cent of that capital, with no compounding.</p></div>' +
+    '<div class="note"><b>What did not make it, and why</b><p>The FX majors - EUR/USD, GBP/USD, USD/CHF, NZD/USD, USD/CAD - produced nothing that cleared the bar. Long-only trend and mean reversion have no drift to harvest in a two-sided market, and the spread takes the rest. The JPY crosses survived because they trended hard for the whole window. The equity indices passed on the same long-only drift that carries gold and Nasdaq, which is why the buy-and-hold line sits on every card.</p></div>' +
     '<div class="note"><b>Nothing intraday has a card</b><p>That is a limit of the data, not a verdict on intraday trading. Free feeds give about one week of 1-minute bars and about two months of 5 to 45-minute bars, far too little to judge a strategy. It does not mean intraday trading has no edge.</p></div>' +
     (shown.length ? '<div class="grid">' + shown.map(card).join('') + '</div>'
                   : '<div class="note"><b>Nothing matches these filters</b><p>Clear one of them to see the rest of the library.</p></div>');
