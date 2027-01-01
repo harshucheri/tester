@@ -107,7 +107,9 @@ function listView() {
 
 function detailView(s) {
   const years = s.yearly.map(y => '<div class="year' + (y.pct < 0 ? ' neg' : '') + '"><div class="row"><span>' + y.year + '</span><b>' + pct(y.pct) + '</b></div>' + (y.trades ? '<em>' + y.trades + (y.trades === 1 ? ' trade' : ' trades') + '</em>' : '') + '</div>').join('');
+  const backTo = s.tfCode || '1d';
   return '<article class="detail">' +
+    '<a class="backtop" href="' + tfHref(backTo) + '">\u2190 All ' + tfLabelOf(backTo) + ' strategies</a>' +
     '<h1>' + esc(s.name) + '</h1>' +
     '<p class="fact">' + s.inst + ' \u00b7 ' + esc(s.tfLabel) + ' \u00b7 ' + esc(s.familyLabel) + '</p>' +
     '<h2>The rules</h2><ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
@@ -122,7 +124,7 @@ function detailView(s) {
       '<tr><th>Average win / loss</th><td>' + rUnit(s.avgWinR) + ' / ' + rUnit(s.avgLossR) + ' <small>(' + pct(s.avgWin) + ' / ' + pct(s.avgLoss) + ')</small></td></tr>' +
       '<tr><th>Net result</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
       '<tr><th>Worst drawdown</th><td>' + rNeg(s.ddR) + ' <small>(' + pctNeg(s.dd) + ')</small></td></tr>' +
-      '<tr><th>Expectancy per trade</th><td>' + rFine(s.expR) + ' <small>(' + pct(s.exp) + ')</small></td></tr>' +
+      '<tr><th>Expectancy per trade</th><td>' + rFine(s.expR) + ' <small>(' + pctFine(s.exp) + ')</small></td></tr>' +
       '<tr><th>Cost per side</th><td>' + esc(s.costNote) + '</td></tr>' +
       '<tr><th>Risk per trade</th><td>1% of starting capital, fixed</td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' ' + esc(s.holdUnit) + '</td></tr>' +
@@ -153,7 +155,7 @@ function detailView(s) {
     '<h2>Pine Script</h2>' +
     '<p class="cap">A translation of the rules tested in Python, so it can be pasted into TradingView. It has not been independently tested there: if the Pine and the Python disagree, the Python is what produced the numbers above.</p>' +
     '<pre class="code">' + esc(s.pine) + '</pre>' +
-    '<a class="back" href="' + tfHref(CUR) + '">\u2190 Back to ' + tfLabelOf(CUR) + '</a></article>';
+    '</article>';
 }
 
 function render() {
