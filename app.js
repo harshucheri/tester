@@ -1,7 +1,7 @@
 let DATA = [];
 const BUILT = "2027-01-01";
-const pct = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + '%';
-const pctNeg = n => '\u2212' + Math.abs(n).toFixed(2) + '%';
+const pct = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1) + '%';
+const pctNeg = n => '\u2212' + Math.abs(n).toFixed(1) + '%';
 const rUnit = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(1) + 'R';
 const rNeg = n => '\u2212' + Math.abs(n).toFixed(1) + 'R';
 const rFine = n => (n > 0 ? '+' : n < 0 ? '\u2212' : '') + Math.abs(n).toFixed(2) + 'R';
@@ -47,7 +47,7 @@ function rowView(s) {
 function card(s) {
   return '<a class="card" href="#/' + s.id + '">' +
     '<div class="chead"><h3 class="cname">' + esc(s.name) + '</h3><span class="chip2">' + esc(s.inst) + ' \u00b7 Daily</span></div>' +
-    '<div class="hero"><b>' + rUnit(s.netR) + '</b><span>' + pct(s.net) + ' at 0.5% risk</span></div>' +
+    '<div class="hero"><b>' + rUnit(s.netR) + '</b><span>' + pct(s.net) + ' at 1% risk</span></div>' +
     '<p class="win">' + esc(s.window) + '</p>' +
     '<div class="spark">' + sparkline(s.curveR, false) + '</div>' +
     '<div class="quiet"><span>' + rFine(s.expR) + ' per trade \u00b7 ' + s.winRate + '% won \u00b7 ' + s.trades + ' trades</span>' +
@@ -57,7 +57,7 @@ function card(s) {
 
 function listView() {
   return '<h1>Tester</h1>' +
-    '<p class="lede">' + DATA.length + ' systems. Net R ranked, 1R is 0.5 per cent of starting capital per trade.</p>' +
+    '<p class="lede">' + DATA.length + ' systems. Net R ranked, 1R is 1 per cent of starting capital per trade.</p>' +
     '<div class="' + (THEME === 'table' ? 'table' : 'grid') + '">' +
       (THEME === 'table' ? '<div class="table-head"><span>Strategy</span><span>Market</span><span>Equity</span><span>Trades</span><span>R / trade</span><span>Net R</span><span>Worst</span></div>' : '') +
       DATA.map(THEME === 'table' ? rowView : card).join('') + '</div>';
@@ -70,7 +70,7 @@ function detailView(s) {
     '<p class="fact">' + s.inst + ' \u00b7 Daily \u00b7 ' + esc(s.familyLabel) + '</p>' +
     '<h2>The rules</h2><ol class="steps">' + s.steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
     '<h2>Equity curve</h2>' +
-    '<p class="cap">Running sum of trade results in R, from ' + esc(s.window) + '. 1R is 0.5 per cent of starting capital, so total per cent is total R times 0.5.</p>' +
+    '<p class="cap">Running sum of trade results in R, from ' + esc(s.window) + '. 1R is 1 per cent of starting capital, so total per cent equals total R.</p>' +
     axisChart(s.curveR, (s.window.match(/\d{4}/g)||['',''])[0], (s.window.match(/\d{4}/g)||['','']).slice(-1)[0]) +
     '<h2>Results on the test window</h2><table class="kv">' +
       '<tr><th>Trades</th><td>' + s.trades + ' (' + s.wins + ' won, ' + s.losses + ' lost)</td></tr>' +
@@ -83,7 +83,7 @@ function detailView(s) {
       '<tr><th>Expectancy per trade</th><td>' + rUnit(s.expR) + ' <small>(' + pct(s.exp) + ')</small></td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' days</td></tr>' +
     '</table>' +
-    '<p class="cap">One position at a time, fills at the daily close, 0.01% cost per side (\u20b910 on \u20b91,00,000, \u20b920 round trip). Position sized so the stop risks 0.5% of starting capital.</p>' +
+    '<p class="cap">One position at a time, fills at the daily close, 0.01% cost per side (\u20b910 on \u20b91,00,000, \u20b920 round trip). Position sized so the stop risks 1% of starting capital.</p>' +
     '<p class="cap">The planned target is 1.5R against a 1.5 ATR stop, but most trades leave through the exit rule before the target is reached, so the win / loss ratio above is realised, not planned. Where it sits below 1, the win rate carries the result; the per-trade figure is the expectancy after costs.</p>' +
     '<h2>Year by year</h2><div class="years">' + years + '</div>' +
     '<p class="cap">Net result per calendar year in R, with the number of trades behind it. ' + s.posY + ' of ' + s.nY + ' years positive.</p>' +
