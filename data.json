@@ -1443,7 +1443,7 @@
   "pine": "//@version=5\n// Tester: Supertrend flip on USD/JPY (4H)\n// Translation of rules tested in Python. NOT independently tested in TradingView.\n// If this and the Python disagree, the Python is what produced the numbers on the page.\nstrategy(\"Tester - Supertrend flip - USD/JPY\", overlay=true, initial_capital=100000,\n         default_qty_type=strategy.fixed, default_qty_value=1,\n         commission_type=strategy.commission.percent, commission_value=0.00044)\n\nriskPct  = 1.0           // per cent of starting capital risked per trade, held constant\nstopMult = 2.0           // stop distance = 2.0 x ATR(14)\ntargetR  = 1.0           // target = 1.0 x the risk\n[stLine, stDir] = ta.supertrend(3.0, 10)\nlongFlip  = stDir < 0 and stDir[1] >= 0\nshortFlip = stDir > 0 and stDir[1] <= 0\nstopDist  = stopMult * ta.atr(14)\nqty       = (100000 * riskPct / 100) / stopDist\n\nif longFlip\n    strategy.entry(\"L\", strategy.long, qty=qty)\n    strategy.exit(\"Lx\", from_entry=\"L\", stop=close - stopDist, limit=close + targetR * stopDist)\nif shortFlip\n    strategy.entry(\"S\", strategy.short, qty=qty)\n    strategy.exit(\"Sx\", from_entry=\"S\", stop=close + stopDist, limit=close - targetR * stopDist)\n"
  },
  {
-  "id": "^GSPC-1d-bb_fade",
+  "id": "GSPC-1d-bb_fade",
   "name": "Bollinger fade",
   "strat": "bb_fade",
   "inst": "S&P 500",
@@ -2207,7 +2207,7 @@
   "pine": "//@version=5\n// Tester: Supertrend flip on Gold (D)\n// Translation of rules tested in Python. NOT independently tested in TradingView.\n// If this and the Python disagree, the Python is what produced the numbers on the page.\nstrategy(\"Tester - Supertrend flip - Gold\", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.01)\n\nriskPct   = 1.0          // per cent of starting capital risked per trade, held constant\natrLen    = 14\nstopMult  = 1.5          // stop distance = 1.5 x ATR(14)\ntargetR   = 1.5          // target = 1.5 x the risk\nstopDist  = stopMult * ta.atr(atrLen)\nqty       = (100000 * riskPct / 100) / stopDist\n[stLine, stDir] = ta.supertrend(3.0, 10)\nlongSig  = stDir < 0 and stDir[1] >= 0\ncloseSig = stDir > 0 and stDir[1] <= 0\nif longSig and strategy.position_size == 0\n    strategy.entry(\"L\", strategy.long, qty=qty)\nif strategy.position_size > 0\n    strategy.exit(\"X\", \"L\", stop=strategy.position_avg_price - stopDist, limit=strategy.position_avg_price + targetR * stopDist)\n    if closeSig\n        strategy.close(\"L\", comment=\"rule exit\")\n"
  },
  {
-  "id": "^DJI-1d-ema_cross",
+  "id": "DJI-1d-ema_cross",
   "name": "EMA 9/21 cross",
   "strat": "ema_cross",
   "inst": "Dow Jones",
@@ -2588,7 +2588,7 @@
   "pine": "//@version=5\n// Tester: EMA 9/21 cross on Dow Jones (D)\n// Translation of rules tested in Python. NOT independently tested in TradingView.\n// If this and the Python disagree, the Python is what produced the numbers on the page.\nstrategy(\"Tester - EMA 9/21 cross - Dow Jones\", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.01)\n\nriskPct   = 1.0          // per cent of starting capital risked per trade, held constant\natrLen    = 14\nstopMult  = 1.5          // stop distance = 1.5 x ATR(14)\ntargetR   = 1.5          // target = 1.5 x the risk\nstopDist  = stopMult * ta.atr(atrLen)\nqty       = (100000 * riskPct / 100) / stopDist\ne9  = ta.ema(close, 9)\ne21 = ta.ema(close, 21)\ne50 = ta.ema(close, 50)\nlongSig  = ta.crossover(e9, e21) and close > e50\ncloseSig = ta.crossunder(e9, e21)\nif longSig and strategy.position_size == 0\n    strategy.entry(\"L\", strategy.long, qty=qty)\nif strategy.position_size > 0\n    strategy.exit(\"X\", \"L\", stop=strategy.position_avg_price - stopDist, limit=strategy.position_avg_price + targetR * stopDist)\n    if closeSig\n        strategy.close(\"L\", comment=\"rule exit\")\n"
  },
  {
-  "id": "^DJI-1d-supertrend",
+  "id": "DJI-1d-supertrend",
   "name": "Supertrend flip",
   "strat": "supertrend",
   "inst": "Dow Jones",
@@ -2969,7 +2969,7 @@
   "pine": "//@version=5\n// Tester: Supertrend flip on Dow Jones (D)\n// Translation of rules tested in Python. NOT independently tested in TradingView.\n// If this and the Python disagree, the Python is what produced the numbers on the page.\nstrategy(\"Tester - Supertrend flip - Dow Jones\", overlay=true, initial_capital=100000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.percent, commission_value=0.01)\n\nriskPct   = 1.0          // per cent of starting capital risked per trade, held constant\natrLen    = 14\nstopMult  = 1.5          // stop distance = 1.5 x ATR(14)\ntargetR   = 1.5          // target = 1.5 x the risk\nstopDist  = stopMult * ta.atr(atrLen)\nqty       = (100000 * riskPct / 100) / stopDist\n[stLine, stDir] = ta.supertrend(3.0, 10)\nlongSig  = stDir < 0 and stDir[1] >= 0\ncloseSig = stDir > 0 and stDir[1] <= 0\nif longSig and strategy.position_size == 0\n    strategy.entry(\"L\", strategy.long, qty=qty)\nif strategy.position_size > 0\n    strategy.exit(\"X\", \"L\", stop=strategy.position_avg_price - stopDist, limit=strategy.position_avg_price + targetR * stopDist)\n    if closeSig\n        strategy.close(\"L\", comment=\"rule exit\")\n"
  },
  {
-  "id": "^GSPC-1d-supertrend",
+  "id": "GSPC-1d-supertrend",
   "name": "Supertrend flip",
   "strat": "supertrend",
   "inst": "S&P 500",
