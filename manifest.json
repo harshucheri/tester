@@ -1,0 +1,15 @@
+{
+  "name": "Tester",
+  "short_name": "Tester",
+  "description": "Strategy library: rules tested on raw price data, ranked by net R.",
+  "start_url": "/tester/",
+  "scope": "/tester/",
+  "display": "standalone",
+  "background_color": "#f6f3ed",
+  "theme_color": "#f6f3ed",
+  "icons": [
+    { "src": "/tester/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/tester/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/tester/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

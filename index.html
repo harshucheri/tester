@@ -8,6 +8,9 @@
 <meta name="description" content="Seven systems across gold, FX, Nasdaq and equity indices, each earning at least 0.2R a trade after costs, on a window they were not tuned on.">
 <meta name="theme-color" content="#f6f3ed" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/tester/manifest.json">
+<link rel="apple-touch-icon" href="/tester/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/tester/icon-192.png">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body data-theme="table">
@@ -17,5 +20,12 @@
   <footer id="foot"></footer>
 </div>
 <script src="./app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/tester/sw.js', { scope: '/tester/' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
