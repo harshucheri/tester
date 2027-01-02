@@ -138,7 +138,7 @@ function detailView(s) {
       (s.resolutionNote ? '<tr><th>Across bar sizes</th><td>' + esc(s.resolutionNote) + '</td></tr>' : '') +
       (s.rangeNote ? '<tr><th>Across bar constructions</th><td>' + esc(s.rangeNote.text) + '</td></tr>' : '') +
       (s.feelNote ? '<tr><th>Holding it</th><td>average hold ' + s.feelNote.hold + ' bars against ' + s.feelNote.holdWas + ' before; average win ' + rFine(s.feelNote.avgWin) + ' against ' + rFine(s.feelNote.avgWinWas) + ', biggest ' + rFine(s.feelNote.maxWin) + ' against ' + rFine(s.feelNote.maxWinWas) + '; ' + s.feelNote.gaveBack + ' of ' + s.trades + ' trades reach +1.5R and finish below it (against ' + s.feelNote.gaveBackWas + ' of 258 before), and those still average ' + rFine(s.feelNote.gaveBackAvgR) + '.</td></tr>' : '') +
-      '<tr><th>Risk per trade</th><td>1% of starting capital, fixed</td></tr>' +
+      '<tr><th>Risk per trade</th><td>1% of starting capital, fixed' + (s.riskNote ? ' ' + esc(s.riskNote) : '') + '</td></tr>' +
       '<tr><th>Average holding</th><td>' + s.hold + ' ' + esc(s.holdUnit) + '</td></tr>' +
       (s.uwDays ? '<tr><th>Longest time under water</th><td>' + s.uw + ' months <small>(' + s.uwDays + ' days below a previous peak)</small></td></tr>' : '') +
       (s.scope ? '<tr><th>Instrument scope</th><td>' + esc(s.scope) + '</td></tr>' : '') +
