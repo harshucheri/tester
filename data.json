@@ -2222,6 +2222,7 @@
   "inst": "USD/JPY",
   "instKey": "fx",
   "costNote": "0.09 bp per side (half the raw spread), charged 0.005R per trade. That assumes a 0.2 pip spread. The result holds the 0.2R bar only while the round-trip spread stays under about 1.4 pips: at a 2 pip spread it reads +0.186R, and at a 10 pip spread it is worth nothing.",
+  "spreadNote": "+0.186R a trade, below the 0.2R bar",
   "grossNetR": 50.1,
   "grossExpR": 0.23,
   "costPerTradeR": 0.005,

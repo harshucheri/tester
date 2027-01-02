@@ -156,6 +156,7 @@ function detailView(s) {
       (s.gridRange ? '<tr><th>Clock grid</th><td>' + rThree(s.gridRange.low) + ' to ' + rThree(s.gridRange.high) + ' a trade across the ' + s.gridRange.n + ' possible 240-minute grids, average ' + rThree(s.gridRange.avg) + ' <small>(the figures on this page are the ' + rThree(s.gridRange.point) + ' grid)</small>' + (s.gridRange.ddNote ? ' ' + esc(s.gridRange.ddNote) : '') + '</td></tr>' : '') +
       '<tr><th>At the stated cost</th><td>' + rUnit(s.netR) + ' <small>(' + pct(s.net) + ')</small></td></tr>' +
       '<tr><th>At double the cost</th><td>' + rUnit(s.twoBpR) + ' <small>(' + pct(s.twoBp) + ')</small></td></tr>' +
+      (s.spreadNote ? '<tr><th>At a 2 pip spread</th><td>' + esc(s.spreadNote) + '</td></tr>' : '') +
       '<tr><th>Neighbouring settings</th><td>' + Math.round(s.neigh * 100) + '% of ' + s.neighN + ' stop and target variants also profitable</td></tr>' +
     '</table>' +
     '<h2>Compared with simply holding</h2><table class="kv">' +
