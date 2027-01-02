@@ -159,11 +159,6 @@ function detailView(s) {
       (s.spreadNote ? '<tr><th>At a 2 pip spread</th><td>' + esc(s.spreadNote) + '</td></tr>' : '') +
       '<tr><th>Neighbouring settings</th><td>' + Math.round(s.neigh * 100) + '% of ' + s.neighN + ' stop and target variants also profitable</td></tr>' +
     '</table>' +
-    '<h2>Compared with simply holding</h2><table class="kv">' +
-      '<tr><th>Buy and hold, same window</th><td>+' + s.bh.total_pct + '%</td></tr>' +
-      '<tr><th>Its worst drawdown</th><td>' + s.bh.max_dd_pct + '%</td></tr>' +
-      '<tr><th>This system</th><td>' + rUnit(s.netR) + ' (' + pct(s.net) + ') with a ' + rNeg(s.ddR) + ' drawdown</td></tr>' +
-    '</table>' +
     '<h2>Code</h2><pre class="code">' + esc(s.code) + '</pre>' +
     '<p class="cap">' + esc(s.codeNote || 'Entry and exit signals as tested. The stop is 1.5 \u00d7 ATR(14), the target 1.5\u00d7 that risk, and a position closes at the signal bar\u2019s close.') + '</p>' +
     '<h2>Pine Script</h2>' +
